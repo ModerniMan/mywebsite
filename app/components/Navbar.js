@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useLang } from '@/lib/LangContext';
 import { motion } from 'framer-motion';
+import { FaPrint } from 'react-icons/fa';
 
 export default function Navbar() {
   const { t, toggle, lang } = useLang();
@@ -11,21 +12,25 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const links = [
-    { label: t.nav.projects, href: '#projects' },
-    { label: t.nav.team, href: '#team' },
-    { label: t.nav.skills, href: '#skills' },
     { label: t.nav.experience, href: '#experience' },
+    { label: t.nav.skills, href: '#skills' },
+    { label: t.nav.projects, href: '#projects' },
     { label: t.nav.contact, href: '#contact' },
   ];
 
+  const handlePrint = () => {
+    setMobileOpen(false);
+    window.print();
+  };
+
   return (
     <motion.nav
-      className={`navbar ${scrolled ? 'scrolled' : ''}`}
+      className={`navbar no-print ${scrolled ? 'scrolled' : ''}`}
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -34,9 +39,11 @@ export default function Navbar() {
         <a href="#" className="nav-logo">LN</a>
 
         <button
+          type="button"
           className="nav-mobile-toggle"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? '✕' : '☰'}
         </button>
@@ -47,8 +54,12 @@ export default function Navbar() {
               <a href={l.href} onClick={() => setMobileOpen(false)}>{l.label}</a>
             </li>
           ))}
-          <li>
-            <button className="lang-toggle" onClick={toggle}>
+          <li className="nav-actions">
+            <button type="button" className="nav-print-btn" onClick={handlePrint} aria-label={t.hero.printPdf}>
+              <FaPrint aria-hidden="true" />
+              <span>{t.nav.printPdf}</span>
+            </button>
+            <button type="button" className="lang-toggle" onClick={toggle}>
               {lang === 'he' ? 'EN' : 'עב'}
             </button>
           </li>

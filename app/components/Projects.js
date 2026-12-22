@@ -24,7 +24,7 @@ const projectGradients = [
   'linear-gradient(135deg, #22c55e, #16a34a)',
 ];
 
-export default function Projects() {
+export default function Projects({ githubProjects = [] }) {
   const { t } = useLang();
 
   return (
@@ -32,10 +32,10 @@ export default function Projects() {
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <h2 className="section-title">{t.projects.title}</h2>
           <p className="section-subtitle">{t.projects.subtitle}</p>
@@ -54,14 +54,15 @@ export default function Projects() {
                 key={i}
                 className="project-card"
                 style={{ '--card-accent': accentGradient, '--card-color': accentColor }}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
               >
                 <div
                   className="project-icon"
                   style={{ background: `color-mix(in oklab, ${accentColor} 15%, transparent)`, color: accentColor }}
+                  aria-hidden="true"
                 >
                   {icon}
                 </div>
@@ -75,7 +76,7 @@ export default function Projects() {
                 {project.link && (
                   <div className="project-links">
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
-                      <FaExternalLinkAlt /> {t.projects.viewLive}
+                      <FaExternalLinkAlt aria-hidden="true" /> {t.projects.viewLive}
                     </a>
                   </div>
                 )}
@@ -83,6 +84,58 @@ export default function Projects() {
             );
           })}
         </div>
+
+        {githubProjects.length > 0 && (
+          <div className="github-projects-block">
+            <div className="github-projects-header">
+              <h3 className="github-projects-title">
+                <FaGithub aria-hidden="true" />
+                {t.projects.githubTitle}
+              </h3>
+              <p className="github-projects-subtitle">{t.projects.githubSubtitle}</p>
+            </div>
+
+            <div className="github-projects-grid">
+              {githubProjects.map((repo, i) => (
+                <motion.article
+                  key={repo.id ?? repo.name}
+                  className="github-repo-card"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                >
+                  <div className="github-repo-top">
+                    <h4 className="github-repo-name" dir="ltr">{repo.name}</h4>
+                    {repo.stars > 0 && (
+                      <span className="github-repo-stars" dir="ltr">★ {repo.stars}</span>
+                    )}
+                  </div>
+                  <p className="github-repo-desc">
+                    {repo.description || t.projects.noDescription}
+                  </p>
+                  {repo.tags && repo.tags.length > 0 && (
+                    <div className="project-tags">
+                      {repo.tags.map((tag, j) => (
+                        <span key={j} className="project-tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="project-links">
+                    <a href={repo.repoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
+                      <FaGithub aria-hidden="true" /> {t.projects.viewCode}
+                    </a>
+                    {repo.link && (
+                      <a href={repo.link} target="_blank" rel="noopener noreferrer" className="project-link">
+                        <FaExternalLinkAlt aria-hidden="true" /> {t.projects.viewLive}
+                      </a>
+                    )}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
