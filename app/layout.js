@@ -1,8 +1,13 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Lipaz Nussen | Portfolio',
-  description: 'Operations, Technology & Management — Portfolio',
+  title: 'Lipaz Nussen | CV',
+  description: 'Lipaz Nussen — Operations, Technology & Management Resume / CV',
+  openGraph: {
+    title: 'Lipaz Nussen | CV',
+    description: 'Operations, Technology & Management — Resume & Technical Projects',
+    type: 'profile',
+  },
 };
 
 export const viewport = {
