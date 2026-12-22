@@ -40,12 +40,16 @@ test('handles null descriptions, empty topics, deduplicates language + topics, a
   assert.equal(repo.updatedAt, '2026-04-18T16:43:37Z');
 });
 
-test('accepts http(s) homepage URLs and rejects unsafe or blank URLs', () => {
+test('accepts http(s) homepage URLs and rejects unsafe, placeholder, or blank URLs', () => {
   const raw = [
     { id: 1, name: 'valid-https', fork: false, archived: false, html_url: 'https://github.com/u/1', homepage: 'https://example.com/demo' },
     { id: 2, name: 'unsafe-js', fork: false, archived: false, html_url: 'https://github.com/u/2', homepage: 'javascript:alert(1)' },
     { id: 3, name: 'blank-home', fork: false, archived: false, html_url: 'https://github.com/u/3', homepage: '   ' },
     { id: 4, name: 'bare-domain', fork: false, archived: false, html_url: 'https://github.com/u/4', homepage: 'moderniman.github.io/demo' },
+    { id: 5, name: 'unsafe-data', fork: false, archived: false, html_url: 'https://github.com/u/5', homepage: 'data:text/html,<script>alert(1)</script>' },
+    { id: 6, name: 'placeholder-tbd', fork: false, archived: false, html_url: 'https://github.com/u/6', homepage: 'TBD' },
+    { id: 7, name: 'placeholder-na', fork: false, archived: false, html_url: 'https://github.com/u/7', homepage: 'N/A' },
+    { id: 8, name: 'whitespace-host', fork: false, archived: false, html_url: 'https://github.com/u/8', homepage: 'not a url' },
   ];
 
   const result = normalizeGithubRepos(raw);
@@ -53,6 +57,23 @@ test('accepts http(s) homepage URLs and rejects unsafe or blank URLs', () => {
   assert.equal(result[1].link, null);
   assert.equal(result[2].link, null);
   assert.equal(result[3].link, 'https://moderniman.github.io/demo');
+  assert.equal(result[4].link, null);
+  assert.equal(result[5].link, null);
+  assert.equal(result[6].link, null);
+  assert.equal(result[7].link, null);
+});
+
+test('drops repos with unsafe html_url and handles non-array payloads safely', () => {
+  assert.deepEqual(normalizeGithubRepos(null), []);
+  assert.deepEqual(normalizeGithubRepos({ message: 'rate limited' }), []);
+
+  const raw = [
+    { id: 1, name: 'bad-repo-url', fork: false, archived: false, html_url: 'javascript:alert(1)' },
+    { id: 2, name: 'good-repo-url', fork: false, archived: false, html_url: 'https://github.com/ModerniMan/good' },
+  ];
+  const result = normalizeGithubRepos(raw);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].name, 'good-repo-url');
 });
 
 test('fetchGithubProjects calls GitHub API with required headers and returns normalized repos', async () => {
@@ -89,9 +110,28 @@ test('fetchGithubProjects calls GitHub API with required headers and returns nor
   assert.equal(capturedOptions.headers.Accept, 'application/vnd.github+json');
   assert.ok(capturedOptions.headers['User-Agent']);
   assert.equal(capturedOptions.next.revalidate, 3600);
+  assert.ok(capturedOptions.signal instanceof AbortSignal);
   assert.equal(repos.length, 1);
   assert.equal(repos[0].name, 'yken_staic');
   assert.equal(repos[0].link, 'https://moderniman.github.io/yken_staic/');
+});
+
+test('fetchGithubProjects aborts cleanly and returns empty array when fetch hangs past timeoutMs', async () => {
+  let aborted = false;
+  const hangingFetch = (_url, options) => new Promise((_resolve, reject) => {
+    options.signal.addEventListener('abort', () => {
+      aborted = true;
+      reject(options.signal.reason || new Error('Aborted'));
+    });
+  });
+
+  const repos = await fetchGithubProjects('ModerniMan', {
+    fetchImpl: hangingFetch,
+    timeoutMs: 25,
+  });
+
+  assert.equal(aborted, true);
+  assert.deepEqual(repos, []);
 });
 
 test('fetchGithubProjects returns empty array on HTTP error, bad JSON, or network failure', async () => {

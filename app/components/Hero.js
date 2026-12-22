@@ -6,13 +6,13 @@ import { FaGithub, FaLinkedinIn, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPrint
 import Image from 'next/image';
 
 export default function Hero() {
-  const { t, dir } = useLang();
+  const { t } = useLang();
 
   return (
     <section className="hero cv-header" id="hero">
       <div className="container">
         <motion.div
-          className={`hero-content ${dir === 'rtl' ? 'hero-content-rtl' : 'hero-content-ltr'}`}
+          className="hero-content"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
@@ -25,7 +25,7 @@ export default function Hero() {
               transition={{ delay: 0.1 }}
             >
               <span className="hero-greeting">{t.hero.greeting}</span>
-              <span className="cv-location">
+              <span className="cv-location no-print">
                 <FaMapMarkerAlt aria-hidden="true" />
                 {t.hero.location}
               </span>

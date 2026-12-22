@@ -228,7 +228,7 @@ html[dir="rtl"] body,
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .nav-links {
     display: none;
     position: absolute;
@@ -271,18 +271,11 @@ html[dir="rtl"] body,
   position: relative;
   z-index: 1;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 48px;
   width: 100%;
-}
-
-.hero-content-rtl {
-  flex-direction: row-reverse;
-}
-
-.hero-content-ltr {
-  flex-direction: row;
 }
 
 .hero-text {
@@ -443,7 +436,7 @@ html[dir="rtl"] body,
   box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .hero.cv-header {
     padding: 92px 0 40px;
   }
@@ -591,7 +584,7 @@ html[dir="rtl"] body,
   background: var(--accent-glow);
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .skills-grid {
     grid-template-columns: 1fr;
   }
@@ -777,13 +770,13 @@ html[dir="rtl"] body,
   margin-bottom: 12px;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .github-projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .projects-grid,
   .github-projects-grid {
     grid-template-columns: 1fr;
@@ -834,13 +827,13 @@ html[dir="rtl"] body,
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .contact-content {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 560px) {
+@media screen and (max-width: 560px) {
   .contact-content {
     grid-template-columns: 1fr;
   }
@@ -859,7 +852,7 @@ html[dir="rtl"] body,
 }
 
 /* === MOBILE IMPROVEMENTS === */
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   :root {
     --section-padding: var(--section-padding-mobile);
   }
@@ -930,6 +923,8 @@ html[dir="rtl"] body,
     overflow: visible !important;
     font-size: 10.5pt;
     line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .no-print,
@@ -958,8 +953,14 @@ html[dir="rtl"] body,
   }
 
   .hero-content {
+    flex-direction: row !important;
+    text-align: start !important;
     gap: 20pt !important;
     align-items: center !important;
+  }
+
+  .cv-header-badges {
+    justify-content: flex-start !important;
   }
 
   .hero-image {
@@ -973,11 +974,6 @@ html[dir="rtl"] body,
     border: none !important;
     padding: 0 !important;
     color: #4f46e5 !important;
-    font-size: 9pt !important;
-  }
-
-  .cv-location {
-    color: #4b5563 !important;
     font-size: 9pt !important;
   }
 
@@ -1002,7 +998,7 @@ html[dir="rtl"] body,
   .hero-subtitle {
     font-size: 9.5pt !important;
     color: #4b5563 !important;
-    margin-bottom: 8pt !important;
+    margin: 0 0 8pt !important;
     max-width: none !important;
   }
 
@@ -1041,14 +1037,17 @@ html[dir="rtl"] body,
   }
 
   .timeline::before {
-    background: #d1d5db !important;
+    background: none !important;
+    width: 0 !important;
+    border-inline-start: 1.5pt solid #d1d5db !important;
   }
 
   .timeline-dot {
     background: #4f46e5 !important;
+    border: 4pt solid #4f46e5 !important;
     width: 8pt !important;
     height: 8pt !important;
-    inset-inline-start: -3.5pt !important;
+    inset-inline-start: -3.25pt !important;
   }
 
   .timeline-item {
