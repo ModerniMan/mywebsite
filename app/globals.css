@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
+  color-scheme: dark;
+
   /* Colors */
   --bg-primary: #0a0a0f;
   --bg-secondary: #12121a;
@@ -11,7 +13,7 @@
   
   --text-primary: #e8e8ef;
   --text-secondary: #9898a8;
-  --text-muted: #6868788;
+  --text-muted: #8e8ea3;
   
   --accent: #6366f1;
   --accent-light: #818cf8;
@@ -55,7 +57,8 @@ html, body {
   overflow-x: hidden;
 }
 
-body[dir="rtl"] {
+html[dir="rtl"] body,
+[dir="rtl"] {
   font-family: 'Heebo', 'Inter', sans-serif;
 }
 
@@ -167,7 +170,7 @@ body[dir="rtl"] {
   content: '';
   position: absolute;
   bottom: -4px;
-  left: 0;
+  inset-inline-start: 0;
   width: 0;
   height: 2px;
   background: var(--gradient-1);
@@ -720,20 +723,16 @@ body[dir="rtl"] {
   position: absolute;
   top: 0;
   bottom: 0;
+  inset-inline-start: 0;
   width: 2px;
   background: var(--border);
 }
 
-body[dir="rtl"] .timeline::before { right: 0; }
-body[dir="ltr"] .timeline::before { left: 0; }
-
 .timeline-item {
   position: relative;
   padding-bottom: 40px;
+  padding-inline-start: 36px;
 }
-
-body[dir="rtl"] .timeline-item { padding-right: 36px; }
-body[dir="ltr"] .timeline-item { padding-left: 36px; }
 
 .timeline-dot {
   width: 14px;
@@ -742,11 +741,9 @@ body[dir="ltr"] .timeline-item { padding-left: 36px; }
   background: var(--accent);
   position: absolute;
   top: 6px;
+  inset-inline-start: -6px;
   box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
 }
-
-body[dir="rtl"] .timeline-dot { right: -6px; }
-body[dir="ltr"] .timeline-dot { left: -6px; }
 
 .timeline-year {
   font-size: 0.8rem;

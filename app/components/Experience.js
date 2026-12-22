@@ -33,6 +33,7 @@ export default function Experience() {
               <div className="timeline-dot" />
               <p className="timeline-year">{exp.year}</p>
               <h3 className="timeline-role">{exp.role}</h3>
+              {exp.company && <p className="timeline-company">{exp.company}</p>}
               <p className="timeline-desc">{exp.desc}</p>
             </motion.div>
           ))}
