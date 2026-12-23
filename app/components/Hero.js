@@ -2,100 +2,122 @@
 
 import { useLang } from '@/lib/LangContext';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedinIn, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPrint, FaPhone } from 'react-icons/fa';
 import Image from 'next/image';
 
 export default function Hero() {
-  const { t, dir } = useLang();
+  const { t } = useLang();
 
   return (
-    <section className="hero" id="hero">
+    <section className="hero cv-header" id="hero">
       <div className="container">
         <motion.div
-          className={`hero-content ${dir === 'rtl' ? 'hero-content-rtl' : 'hero-content-ltr'}`}
+          className="hero-content"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <div className="hero-text">
-            <motion.p
-              className="hero-greeting"
-              initial={{ opacity: 0, y: 20 }}
+            <motion.div
+              className="cv-header-badges"
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ delay: 0.1 }}
             >
-              {t.hero.greeting}
-            </motion.p>
+              <span className="hero-greeting">{t.hero.greeting}</span>
+              <span className="cv-location no-print">
+                <FaMapMarkerAlt aria-hidden="true" />
+                {t.hero.location}
+              </span>
+            </motion.div>
 
             <motion.h1
               className="hero-name"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
+              transition={{ delay: 0.2 }}
             >
               {t.hero.name}
             </motion.h1>
 
             <motion.p
               className="hero-title"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.3 }}
             >
               {t.hero.title}
             </motion.p>
 
             <motion.p
               className="hero-subtitle"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65 }}
+              transition={{ delay: 0.4 }}
             >
               {t.hero.subtitle}
             </motion.p>
 
+            <div className="cv-print-contacts">
+              <span>lipaz@moderniman.co.il</span>
+              <span>·</span>
+              <span dir="ltr">053-219-1924</span>
+              <span>·</span>
+              <span>{t.hero.location}</span>
+              <span>·</span>
+              <span dir="ltr">github.com/ModerniMan</span>
+              <span>·</span>
+              <span dir="ltr">linkedin.com/in/lipaznussen</span>
+            </div>
+
             <motion.div
-              className="hero-buttons"
-              initial={{ opacity: 0, y: 20 }}
+              className="hero-buttons no-print"
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
+              transition={{ delay: 0.5 }}
             >
-              <a href="#projects" className="btn-primary">{t.hero.cta}</a>
-              <a href="#contact" className="btn-secondary">{t.nav.contact}</a>
+              <button type="button" onClick={() => window.print()} className="btn-primary">
+                <FaPrint aria-hidden="true" />
+                {t.hero.printPdf}
+              </button>
+              <a href="#contact" className="btn-secondary">{t.hero.contactCta}</a>
             </motion.div>
 
             <motion.div
-              className="hero-socials"
+              className="hero-socials no-print"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              transition={{ delay: 0.6 }}
             >
-              <a href="https://github.com/ModerniMan" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
-                <FaGithub />
+              <a href="mailto:lipaz@moderniman.co.il" className="social-link" aria-label="Email">
+                <FaEnvelope />
               </a>
-              <a href="https://linkedin.com/in/lipaznussen" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
-                <FaLinkedinIn />
+              <a href="tel:+972532191924" className="social-link" aria-label={t.contact.phone}>
+                <FaPhone />
               </a>
               <a href="https://wa.me/972532191924" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="WhatsApp">
                 <FaWhatsapp />
               </a>
-              <a href="mailto:lipaz@moderniman.co.il" className="social-link" aria-label="Email">
-                <FaEnvelope />
+              <a href="https://linkedin.com/in/lipaznussen" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
+                <FaLinkedinIn />
+              </a>
+              <a href="https://github.com/ModerniMan" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
+                <FaGithub />
               </a>
             </motion.div>
           </div>
 
           <motion.div
             className="hero-image"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+            transition={{ delay: 0.25, duration: 0.5 }}
           >
             <Image
               src="https://avatars.githubusercontent.com/u/18376581?v=4"
               alt="Lipaz Nussen"
-              width={280}
-              height={280}
+              width={220}
+              height={220}
               priority
             />
           </motion.div>

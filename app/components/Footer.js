@@ -7,12 +7,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
+    <footer className="footer no-print">
       <div className="container">
         <p>
-          © {year} {t.footer.by} | {t.footer.built}{' '}
-          <span className="footer-heart">♥</span>{' '}
-          {t.footer.rights}
+          © {year} {t.footer.by} · {t.footer.built} · {t.footer.rights}
         </p>
       </div>
     </footer>
